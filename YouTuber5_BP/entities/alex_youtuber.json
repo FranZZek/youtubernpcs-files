@@ -1,0 +1,555 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "yt5:alex_youtuber",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "yt5:skin": {
+          "type": "int",
+          "range": [
+            0,
+            172
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:slim": {
+          "type": "bool",
+          "default": true,
+          "client_sync": true
+        },
+        "yt5:blade": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "yt5:armor_head": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:armor_chest": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:armor_legs": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:armor_feet": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:weapon": {
+          "type": "int",
+          "range": [
+            0,
+            20
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "yt5:sitting": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "yt5:faction": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "yt5:wpn_fists": {
+        "minecraft:attack": {
+          "damage": 2
+        }
+      },
+      "yt5:wpn_low": {
+        "minecraft:attack": {
+          "damage": 5
+        }
+      },
+      "yt5:wpn_mid": {
+        "minecraft:attack": {
+          "damage": 7
+        }
+      },
+      "yt5:wpn_high": {
+        "minecraft:attack": {
+          "damage": 9
+        }
+      },
+      "yt5:wpn_max": {
+        "minecraft:attack": {
+          "damage": 11
+        }
+      },
+      "yt5:sitting": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": true
+        }
+      },
+      "yt5:reach_zombie": {
+        "minecraft:behavior.melee_attack": {
+          "priority": 2,
+          "speed_multiplier": 2.0,
+          "reach_multiplier": 5.0,
+          "track_target": true,
+          "cooldown_time": 0.5
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "yt5_youtuber",
+          "npc",
+          "youtuber"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {
+        "always_show": true,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:can_climb": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:movement": {
+        "value": 0.46
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.climb": {
+        "can_path_over_water": true,
+        "can_swim": true,
+        "can_open_doors": true,
+        "can_pass_doors": true,
+        "avoid_water": false,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:inventory": {
+        "inventory_size": 8,
+        "container_type": "inventory"
+      },
+      "minecraft:equipment": {
+        "table": "loot_tables/entities/yt5_npc_gear.json",
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0.5
+          },
+          {
+            "slot": "slot.weapon.offhand",
+            "drop_chance": 0.5
+          },
+          {
+            "slot": "slot.armor.head",
+            "drop_chance": 0.5
+          },
+          {
+            "slot": "slot.armor.chest",
+            "drop_chance": 0.5
+          },
+          {
+            "slot": "slot.armor.legs",
+            "drop_chance": 0.5
+          },
+          {
+            "slot": "slot.armor.feet",
+            "drop_chance": 0.5
+          }
+        ]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.open_door": {
+        "priority": 3,
+        "close_door_after": true
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 9,
+        "look_distance": 6.0,
+        "probability": 0.02
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 10
+      },
+      "minecraft:leashable": {
+        "soft_distance": 4.0,
+        "hard_distance": 6.0,
+        "max_distance": 10.0
+      },
+      "minecraft:attack": {
+        "damage": 2
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "speed_multiplier": 2.0,
+        "reach_multiplier": 1.0,
+        "track_target": true,
+        "cooldown_time": 0.5
+      },
+      "minecraft:behavior.nearest_prioritized_attackable_target": {
+        "priority": 0,
+        "must_see": false,
+        "reselect_targets": true,
+        "attack_interval": 10,
+        "entity_types": [
+          {
+            "priority": 0,
+            "max_dist": 32,
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "zombie"
+                }
+              ]
+            }
+          },
+          {
+            "priority": 1,
+            "max_dist": 24,
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "self",
+                  "value": "yt_enemy"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                }
+              ]
+            }
+          },
+          {
+            "priority": 1,
+            "max_dist": 24,
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "self",
+                  "value": "yt_enemy"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "yt_ally"
+                }
+              ]
+            }
+          },
+          {
+            "priority": 1,
+            "max_dist": 24,
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "self",
+                  "value": "yt_ally"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "yt_enemy"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player",
+                  "operator": "!="
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "alert_same_type": false,
+        "entity_types": [
+          {
+            "max_dist": 24,
+            "filters": {
+              "all_of": [
+                {
+                  "any_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "self",
+                      "value": "yt_ally",
+                      "operator": "!="
+                    },
+                    {
+                      "all_of": [
+                        {
+                          "test": "has_tag",
+                          "subject": "other",
+                          "value": "yt_ally",
+                          "operator": "!="
+                        },
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "player",
+                          "operator": "!="
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "any_of": [
+                    {
+                      "test": "has_tag",
+                      "subject": "self",
+                      "value": "yt_enemy",
+                      "operator": "!="
+                    },
+                    {
+                      "test": "has_tag",
+                      "subject": "other",
+                      "value": "yt_enemy",
+                      "operator": "!="
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 8,
+        "speed_multiplier": 1.0,
+        "interval": 100,
+        "xz_dist": 12,
+        "y_dist": 5
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "yt5:wpn_fists"
+          ]
+        }
+      },
+      "yt5:wpn_fists": {
+        "remove": {
+          "component_groups": [
+            "yt5:wpn_low",
+            "yt5:wpn_mid",
+            "yt5:wpn_high",
+            "yt5:wpn_max"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "yt5:wpn_fists"
+          ]
+        },
+        "set_property": {
+          "yt5:blade": false
+        }
+      },
+      "yt5:wpn_low": {
+        "remove": {
+          "component_groups": [
+            "yt5:wpn_fists",
+            "yt5:wpn_mid",
+            "yt5:wpn_high",
+            "yt5:wpn_max"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "yt5:wpn_low"
+          ]
+        },
+        "set_property": {
+          "yt5:blade": true
+        }
+      },
+      "yt5:wpn_mid": {
+        "remove": {
+          "component_groups": [
+            "yt5:wpn_fists",
+            "yt5:wpn_low",
+            "yt5:wpn_high",
+            "yt5:wpn_max"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "yt5:wpn_mid"
+          ]
+        },
+        "set_property": {
+          "yt5:blade": true
+        }
+      },
+      "yt5:wpn_high": {
+        "remove": {
+          "component_groups": [
+            "yt5:wpn_fists",
+            "yt5:wpn_low",
+            "yt5:wpn_mid",
+            "yt5:wpn_max"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "yt5:wpn_high"
+          ]
+        },
+        "set_property": {
+          "yt5:blade": true
+        }
+      },
+      "yt5:wpn_max": {
+        "remove": {
+          "component_groups": [
+            "yt5:wpn_fists",
+            "yt5:wpn_low",
+            "yt5:wpn_mid",
+            "yt5:wpn_high"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "yt5:wpn_max"
+          ]
+        },
+        "set_property": {
+          "yt5:blade": true
+        }
+      },
+      "yt5:sit_on": {
+        "add": {
+          "component_groups": [
+            "yt5:sitting"
+          ]
+        },
+        "set_property": {
+          "yt5:sitting": true
+        }
+      },
+      "yt5:sit_off": {
+        "remove": {
+          "component_groups": [
+            "yt5:sitting"
+          ]
+        },
+        "set_property": {
+          "yt5:sitting": false
+        }
+      },
+      "yt5:reach_zombie_on": {
+        "add": {
+          "component_groups": [
+            "yt5:reach_zombie"
+          ]
+        }
+      },
+      "yt5:reach_zombie_off": {
+        "remove": {
+          "component_groups": [
+            "yt5:reach_zombie"
+          ]
+        }
+      },
+      "yt5:team_others": {
+        "set_property": {
+          "yt5:faction": 0
+        }
+      },
+      "yt5:team_squad": {
+        "set_property": {
+          "yt5:faction": 1
+        }
+      },
+      "yt5:team_pelites": {
+        "set_property": {
+          "yt5:faction": 2
+        }
+      },
+      "yt5:team_popularmmos": {
+        "set_property": {
+          "yt5:faction": 3
+        }
+      },
+      "yt5:team_dream": {
+        "set_property": {
+          "yt5:faction": 4
+        }
+      },
+      "yt5:team_lifesteal": {
+        "set_property": {
+          "yt5:faction": 5
+        }
+      },
+      "yt5:team_rich": {
+        "set_property": {
+          "yt5:faction": 6
+        }
+      }
+    }
+  }
+}
