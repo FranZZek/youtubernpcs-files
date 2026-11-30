@@ -1,8 +1,6 @@
 // ============================================================================
 // YouTuber NPCs (yt5) - follow.js (yt_ally only)
-//   * An ally farther than 15 blocks from the nearest player walks back to them. This walking is skipped while the
-//     ally is attacking a zombie variant (it resumes afterwards).
-//   * An ally farther than 20 blocks from the nearest player is teleported next to them.
+//   * Follow/teleport applies only when the ally is not actively hunting a visible zombie variant.
 //   * A sitting ally never moves.
 // ============================================================================
 import { GameMode, system, world } from "@minecraft/server";
@@ -10,7 +8,6 @@ import { ALLY_FOLLOW, FAMILY, TAG_ALLY } from "./config.js";
 import { isHuntingZombie } from "./gear.js";
 import { debug, distance, findSafeSpot, getName, isSitting, isValidEntity } from "./utils.js";
 
-// ---- Walking helpers -----------------------------------------------------------------------
 function solidAt(dim, x, y, z) {
   try {
     const b = dim.getBlock({ x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) });
@@ -56,10 +53,10 @@ function nearestPlayer(npc) {
   let best;
   let bestD = Infinity;
   try {
-    for (const p of npc.dimension.getPlayers({ excludeGameModes: [GameMode.Spectator] })) {
-      const d = distance(p.location, npc.location);
+    for (const player of npc.dimension.getPlayers({ excludeGameModes: [GameMode.Spectator] })) {
+      const d = distance(player.location, npc.location);
       if (d < bestD) {
-        best = p;
+        best = player;
         bestD = d;
       }
     }
@@ -69,7 +66,7 @@ function nearestPlayer(npc) {
   return best ? { player: best, d: bestD } : undefined;
 }
 
-const track = new Map(); // npc id -> { walking, lastTp }
+const track = new Map();
 
 function teleportNextTo(npc, player, rec, t, why) {
   if (rec.lastTp !== undefined && t - rec.lastTp < 20) return false;
@@ -87,7 +84,10 @@ function allyHandle(npc, t) {
     track.delete(npc.id);
     return;
   }
-  const A = ALLY_FOLLOW;
+  // Check before distance/teleport handling: otherwise an ally chasing a zombie can
+  // be pulled away from its target (or appear to flee it) by the owner-follow rule.
+  if (isHuntingZombie(npc)) return;
+
   const near = nearestPlayer(npc);
   if (!near) {
     track.delete(npc.id);
@@ -97,20 +97,16 @@ function allyHandle(npc, t) {
   let rec = track.get(npc.id);
   if (!rec) track.set(npc.id, (rec = { walking: false, lastTp: undefined }));
 
-  // more than 20 blocks away: teleport next to the nearest player
-  if (d > A.teleportDistance) {
+  if (d > ALLY_FOLLOW.teleportDistance) {
     teleportNextTo(npc, player, rec, t, `far away (${Math.round(d)})`);
     return;
   }
-
-  // more than 15 blocks away: walk back until close again
-  if (!rec.walking && d > A.walkDistance) rec.walking = true;
-  if (rec.walking && d <= A.stopDistance) rec.walking = false;
+  if (!rec.walking && d > ALLY_FOLLOW.walkDistance) rec.walking = true;
+  if (rec.walking && d <= ALLY_FOLLOW.stopDistance) rec.walking = false;
   if (!rec.walking) return;
-  if (isHuntingZombie(npc)) return; // attacking a zombie variant: the walking rule is ignored
 
   const to = player.location;
-  const next = stepToward(npc, to.x, to.z, A.stepLength);
+  const next = stepToward(npc, to.x, to.z, ALLY_FOLLOW.stepLength);
   if (next) npc.teleport(next, { facingLocation: { x: to.x, y: next.y + 1.6, z: to.z } });
 }
 
